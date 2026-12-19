@@ -1,6 +1,6 @@
 {
   "name": "@chrisburnell/instant-photo",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "description": "A Web Component for presenting an img like an instant photograph.",
   "license": "MIT",
   "repository": {
@@ -37,9 +37,23 @@
     "access": "public",
     "provenance": true
   },
-  "main": "instant-photo.js",
+  "main": "instant-photo.cjs",
+  "types": "instant-photo.d.ts",
+  "exports": {
+    ".": {
+      "types": "./instant-photo.d.ts",
+      "require": "./instant-photo.cjs",
+      "import": "./instant-photo.js"
+    }
+  },
   "scripts": {
-    "start": "npx http-server ."
+    "build": "npm run build:convert && npm run build:minify && npm run build:cem && npm run build:readme",
+    "build:cem": "npx cem analyze --config=custom-elements-manifest.config.js",
+    "build:convert": "esbuild instant-photo.js --platform=node --format=cjs --outfile=instant-photo.cjs",
+    "build:minify": "esbuild instant-photo.js --minify-whitespace --minify-syntax --outfile=instant-photo.min.js && esbuild instant-photo.cjs --minify-whitespace --minify-syntax --outfile=instant-photo.min.cjs",
+    "build:readme": "node cem-to-markdown.js",
+    "start": "npx http-server .",
+    "test": "node --test"
   },
   "keywords": [
     "component",
@@ -47,5 +61,13 @@
     "custom elements",
     "web",
     "web components"
-  ]
+  ],
+  "devDependencies": {
+    "@custom-elements-manifest/analyzer": "^0.11.0",
+    "@custom-elements-manifest/to-markdown": "^0.1.0",
+    "esbuild": "^0.28.0",
+    "linkedom": "^0.18.12"
+  },
+  "type": "module",
+  "customElements": "custom-elements.json"
 }

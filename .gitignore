@@ -1,0 +1,9 @@
+# Dependencies
+node_modules/
+
+# Build outputs (generated during CI)
+instant-photo.cjs
+instant-photo.min.js
+instant-photo.min.cjs
+custom-elements.json
+custom-elements.md

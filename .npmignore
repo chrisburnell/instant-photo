@@ -3,7 +3,10 @@
 .vscode
 .editorconfig
 .eslintrc.json
+.nvmrc
 .prettierrc
 .prettierignore
-assets
+cem-to-markdown.js
+custom-elements-manifest.config.js
+instant-photo.test.js
 demo.html
